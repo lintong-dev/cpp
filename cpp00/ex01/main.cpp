@@ -10,20 +10,17 @@ int main()
     while (true)
     {
         std::cout << "Enter command (ADD, SEARCH, EXIT): ";
-        if (!std::getline(std::cin, command))
+        std::getline(std::cin, command);
+        if (std::cin.fail())
             break;
         if (command == "EXIT")
             break;
         if (command == "ADD")
-        {
-            if (!book.addContact())
-                break;
-        }
+            book.addContact();
         else if (command == "SEARCH")
-        {
-            if (!book.searchContacts())
-                break;
-        }
+            book.searchContacts();
+        if (std::cin.fail())
+            break;
     }
     return 0;
 }

@@ -2,15 +2,16 @@
 #include <iomanip>
 #include <iostream>
 
-static bool readField(const std::string &prompt, std::string &value)
+static void readField(const std::string &prompt, std::string &value)
 {
     while (true)
     {
         std::cout << prompt;
-        if (!std::getline(std::cin, value))
-            return false;
+        std::getline(std::cin, value);
+        if (std::cin.fail())
+            return;
         if (value.find_first_not_of(" \t\r\n\v\f") != std::string::npos)
-            return true;
+            return;
         std::cout << "This field cannot be empty." << std::endl;
     }
 }
@@ -28,7 +29,7 @@ PhoneBook::PhoneBook()
     nextIndex = 0;
 }
 
-bool PhoneBook::addContact()
+void PhoneBook::addContact()
 {
     std::string first;
     std::string last;
@@ -36,16 +37,21 @@ bool PhoneBook::addContact()
     std::string phone;
     std::string secret;
 
-    if (!readField("First name: ", first))
-        return false;
-    if (!readField("Last name: ", last))
-        return false;
-    if (!readField("Nickname: ", nick))
-        return false;
-    if (!readField("Phone number: ", phone))
-        return false;
-    if (!readField("Darkest secret: ", secret))
-        return false;
+    readField("First name: ", first);
+    if (std::cin.fail())
+        return;
+    readField("Last name: ", last);
+    if (std::cin.fail())
+        return;
+    readField("Nickname: ", nick);
+    if (std::cin.fail())
+        return;
+    readField("Phone number: ", phone);
+    if (std::cin.fail())
+        return;
+    readField("Darkest secret: ", secret);
+    if (std::cin.fail())
+        return;
 
     contacts[nextIndex].setInfo(first, last, nick, phone, secret);
     if (contactCount < 8)
@@ -54,15 +60,14 @@ bool PhoneBook::addContact()
     if (nextIndex == 8)
         nextIndex = 0;
     std::cout << "Contact added." << std::endl;
-    return true;
 }
 
-bool PhoneBook::searchContacts() const
+void PhoneBook::searchContacts() const
 {
     if (contactCount == 0)
     {
         std::cout << "The phonebook is empty." << std::endl;
-        return true;
+        return;
     }
 
     std::cout << std::right
@@ -84,13 +89,14 @@ bool PhoneBook::searchContacts() const
 
     std::string input;
     std::cout << "Enter contact index: ";
-    if (!std::getline(std::cin, input))
-        return false;
+    std::getline(std::cin, input);
+    if (std::cin.fail())
+        return;
     if (input.length() != 1 || input[0] < '1'
         || input[0] >= '1' + contactCount)
     {
         std::cout << "Invalid index." << std::endl;
-        return true;
+        return;
     }
 
     int index = input[0] - '1';
@@ -100,5 +106,4 @@ bool PhoneBook::searchContacts() const
     std::cout << "Phone number: " << contacts[index].getPhoneNumber() << std::endl;
     std::cout << "Darkest secret: " << contacts[index].getDarkestSecret()
         << std::endl;
-    return true;
 }

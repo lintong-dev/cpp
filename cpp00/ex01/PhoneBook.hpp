@@ -12,8 +12,8 @@ private:
 
 public:
     PhoneBook();
-    bool addContact();
-    bool searchContacts() const;
+    void addContact();
+    void searchContacts() const;
 };
 
 #endif
