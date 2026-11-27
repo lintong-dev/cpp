@@ -22,8 +22,10 @@ static std::string formatColumn(std::string value)
     return value;
 }
 
-PhoneBook::PhoneBook() : contactCount(0), nextIndex(0)
+PhoneBook::PhoneBook()
 {
+    contactCount = 0;
+    nextIndex = 0;
 }
 
 bool PhoneBook::addContact()
