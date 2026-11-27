@@ -16,14 +16,16 @@ Account::Account(int initial_deposit)
 
     _displayTimestamp();
     std::cout << "index:" << _accountIndex
-        << ";amount:" << _amount << ";created" << std::endl;
+        << ";amount:" << _amount
+        << ";created" << std::endl;
 }
 
 Account::~Account(void)
 {
     _displayTimestamp();
     std::cout << "index:" << _accountIndex
-        << ";amount:" << _amount << ";closed" << std::endl;
+        << ";amount:" << _amount
+        << ";closed" << std::endl;
 }
 
 void Account::makeDeposit(int deposit)
